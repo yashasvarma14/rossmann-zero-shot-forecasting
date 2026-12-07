@@ -35,7 +35,7 @@ We wanted to test that claim on a problem where we know what good looks like: **
 
 ## Data
 
-[Rossmann Store Sales](https://www.kaggle.com/c/rossmann-store-sales/data) on Kaggle (not committed, see [`data/README.md`](data/README.md)):
+[Rossmann Store Sales](https://www.kaggle.com/c/rossmann-store-sales/data) on Kaggle (not committed, see [`data/README.md`](data/README.md)). The two files the analysis uses:
 
 - `train.csv`: 1,017,209 rows, one per store per day, Jan 1, 2013 to Jul 31, 2015. The target is `Sales` in euros.
 - `store.csv`: one row per store (1,115 stores), covering type, assortment, competition and recurring promotions.
@@ -91,23 +91,26 @@ The full write-up is in [`report/Rossmann_Blog.pdf`](report/Rossmann_Blog.pdf).
 
 ## How to run
 
-The notebook is built for **Google Colab with a T4 GPU**.
+**Just want to see the results?** The notebook on GitHub is saved with all its outputs (tables, charts and scores from our final run), so you can read it without running anything.
 
-1. Make a folder called `rossmann_project` in your Google Drive and put `train.csv` and `store.csv` in it (a Drive zip download works too; the notebook unzips it).
-2. Open [`notebooks/rossmann_full_pipeline.ipynb`](notebooks/rossmann_full_pipeline.ipynb) in Colab, set the runtime to T4, and run all cells.
-3. The notebook installs the forecasting libraries, writes the shared module `src/rossmann_eval.py` into your Drive folder, and runs Parts 1–5 in order.
+To run it yourself, use **Google Colab with a T4 GPU**. A full run takes about an hour.
+
+1. Download the full dataset from the [Kaggle competition page](https://www.kaggle.com/c/rossmann-store-sales/data): all four CSVs (`train.csv`, `store.csv`, `test.csv`, `sample_submission.csv`) or the zip.
+2. Open [`notebooks/rossmann_full_pipeline.ipynb`](notebooks/rossmann_full_pipeline.ipynb) in Colab, set the runtime to T4, and run all cells. Allow access when it asks to mount your Google Drive.
+3. When a **Choose Files** button appears, select the four CSVs or the zip. They're saved to `MyDrive/rossmann_project/data/raw/`, so you only upload once. On later runs the notebook finds them there and skips the upload.
+4. The notebook installs the forecasting libraries, writes the shared module `src/rossmann_eval.py` into `MyDrive/rossmann_project/src/`, and runs Parts 1–5 in order. Predictions, clean data and figures are saved in the same Drive folder.
 
 To work locally instead: `pip install -r requirements.txt`. Moirai's install steps are in the comments there.
 
 ## Repo layout
 
 ```
-notebooks/   rossmann_full_pipeline.ipynb, the full pipeline (Parts 1–5)
+notebooks/   rossmann_full_pipeline.ipynb, the full pipeline (Parts 1–5), saved with outputs
 src/         rossmann_eval.py, shared splits, data loading and scoring
 results/     test_results.csv, final test scores for every model
 figures/     charts used in this README and the report
 report/      the project write-up (blog post) as PDF and Word
-data/        put train.csv and store.csv here (not committed)
+data/        where to get the Kaggle data (not committed)
 requirements.txt
 ```
 
