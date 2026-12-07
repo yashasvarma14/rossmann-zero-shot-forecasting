@@ -1,0 +1,8 @@
+data/*.csv
+data/*.zip
+data/clean/
+predictions/
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.DS_Store

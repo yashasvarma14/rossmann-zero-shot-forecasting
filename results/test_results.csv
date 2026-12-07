@@ -1,0 +1,13 @@
+model,group,test_rmspe,test_mae_eur
+LightGBM (2015 approach),traditional,0.106,526
+LightGBM + Chronos-2 blend,hybrid,0.109,528
+Residual stacking (LightGBM on Chronos-2 errors),hybrid,0.124,629
+TimesFM-3 + calendar,foundation model (zero-shot),0.125,623
+Chronos-2 + calendar,foundation model (zero-shot),0.128,665
+Weekday x promo median (13 weeks),baseline,0.138,688
+Chronos-2 sales only,foundation model (zero-shot),0.154,761
+TimesFM-3 sales only,foundation model (zero-shot),0.165,885
+TimesFM-2.5 sales only,foundation model (zero-shot),0.207,1105
+Moirai 2.0 sales only,foundation model (zero-shot),0.217,1107
+ETS,baseline,0.238,1248
+Seasonal naive,baseline,0.349,1485

@@ -1,0 +1,15 @@
+# core
+pandas
+numpy
+pyarrow
+matplotlib
+lightgbm
+statsforecast
+
+# foundation models (needs a GPU, we used a Colab T4)
+torch
+chronos-forecasting>=2.2
+timesfm[torch]>=3.0
+# moirai: install separately with --no-deps, its pins clash with the rest
+#   pip install --no-deps "uni2ts==2.0.0"
+#   pip install gluonts jaxtyping einops hydra-core python-dotenv lightning
